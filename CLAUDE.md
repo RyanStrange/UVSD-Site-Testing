@@ -8,10 +8,10 @@ Website for the UVic Satellite Design club. Next.js 16 (App Router, Turbopack), 
 
 ## Git remotes and deploys
 
-There are two remotes, and both deploy to Vercel:
+There are two remotes:
 
-- `personal` is https://github.com/RyanStrange/UVSD-Site-Testing, on a free Vercel. It's the test site for seeing changes live.
-- `origin` is https://github.com/UVicSatelliteDesign/uvsd-website, the club's real site, on the club's Vercel (paid tier).
+- `personal` is https://github.com/RyanStrange/UVSD-Site-Testing, deployed on a free (Hobby) Vercel project, `uvsd-site-demo`. It's the test site for seeing changes live.
+- `origin` is https://github.com/UVicSatelliteDesign/uvsd-website, the club's real site. It's a private repo in a GitHub org, and it isn't on Vercel yet. Vercel's Hobby plan can't deploy private org repos, so the club needs Pro or a public repo.
 
 Push to `personal` first and check the test deploy. Push to `origin` only once it looks right. Keep the two `main` branches in sync.
 
