@@ -43,8 +43,11 @@ export function MobileNav({ navigation }: { navigation: NavItem[] }) {
         }
       }}
     >
-      <SheetTrigger className="md:hidden fixed top-2 right-2 z-50 bg-uvic-dark-blue text-white p-2 rounded-md border border-uvic-dark-blue">
-        <Menu size={28} />
+      <SheetTrigger
+        className="md:hidden fixed top-2 right-2 z-50 bg-uvic-dark-blue text-white p-2 rounded-md border border-uvic-dark-blue"
+        aria-label="Open menu"
+      >
+        <Menu size={28} aria-hidden="true" />
       </SheetTrigger>
 
       <SheetContent side="right" className="w-72">

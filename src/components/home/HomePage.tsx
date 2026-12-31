@@ -28,7 +28,7 @@ export default async function HomePage() {
 
       <SponsorPreview intro={home.sponsorsIntro} sponsors={home.sponsors} />
 
-      <JoinSection intro={home.joinIntro} />
+      <JoinSection intro={home.joinIntro} image={home.joinImage} imageAlt={home.joinImageAlt} />
     </main>
   );
 }

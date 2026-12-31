@@ -102,7 +102,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
           </div>
         </div>
 
-        <div className="mt-16 border-t border-slate-800 pt-6 text-sm text-slate-500">
+        <div className="mt-16 border-t border-slate-800 pt-6 text-sm text-slate-400">
           © {new Date().getFullYear()} UVSD · University of Victoria
         </div>
       </div>

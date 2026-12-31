@@ -67,6 +67,27 @@ async function fetchContent<T>(query: string, params: Record<string, unknown> = 
   return withoutNulls<T>(await draftClient.fetch(query, params, { cache: "no-store" }));
 }
 
+// Published values only, with no click-to-edit markers: for <title>, meta tags and
+// the sitemap, which are read by browsers and search engines, not shown on the page.
+async function fetchPublished<T>(query: string, params: Record<string, unknown> = {}): Promise<T> {
+  return withoutNulls<T>(await sanityClient.fetch(query, params));
+}
+
+export async function getSiteMetadata(): Promise<{ name?: string; description?: string }> {
+  return fetchPublished(`*[_id == "siteSettings"][0]{ name, description }`);
+}
+
+export async function getMissionMetadata(
+  slug: string,
+): Promise<{ title?: string; subtitle?: string } | undefined> {
+  return (
+    (await fetchPublished<{ title?: string; subtitle?: string } | null>(
+      `*[_type == "mission" && slug.current == $slug][0]{ title, subtitle }`,
+      { slug },
+    )) ?? undefined
+  );
+}
+
 // Two-digit numbers (01, 02, …) for numbered cards, from their position.
 function numbered<T>(items: T[]): (T & { number: string })[] {
   return items.map((item, index) => ({ ...item, number: String(index + 1).padStart(2, "0") }));
@@ -146,14 +167,16 @@ export async function getHomePage(): Promise<HomePageData> {
       "alignment": coalesce(alignment, "left")
     }, []),
     ${intro("groundStationsIntro")},
-    "groundStations": coalesce(groundStations[]${titled}, []),
+    "groundStations": coalesce(groundStations[]{ "title": coalesce(title, ""), "description": coalesce(description, ""), "image": image.asset->url, "imageAlt": coalesce(image.alt, "") }, []),
     ${intro("projectsIntro")},
-    "projects": coalesce(projects[]${titled}, []),
+    "projects": coalesce(projects[]{ "title": coalesce(title, ""), "description": coalesce(description, ""), "image": image.asset->url, "imageAlt": coalesce(image.alt, "") }, []),
     ${intro("sponsorsIntro")},
     "sponsors": *[_type == "sponsor" && showOnHomepage != false] | order(order asc)[0...8]{
       "name": coalesce(name, ""), "logo": logo.asset->url, websiteUrl
     },
-    ${intro("joinIntro")}
+    ${intro("joinIntro")},
+    "joinImage": joinImage.asset->url,
+    "joinImageAlt": coalesce(joinImage.alt, "")
   }`);
 
   return {
@@ -199,7 +222,7 @@ export async function getMissions(): Promise<Mission[]> {
 // Published mission slugs, for generateStaticParams. That runs at build time,
 // outside any request, where draftMode() can't be called, so this skips fetchContent.
 export async function getMissionSlugs(): Promise<string[]> {
-  return sanityClient.fetch<string[]>(`*[_type == "mission" && defined(slug.current)].slug.current`);
+  return fetchPublished<string[]>(`*[_type == "mission" && defined(slug.current)].slug.current`);
 }
 
 export async function getMissionBySlug(slug: string): Promise<Mission | undefined> {

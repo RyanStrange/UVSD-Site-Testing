@@ -68,6 +68,14 @@ export interface NumberedProject {
   number: string;
   title: string;
   description: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+// A home page card with an optional photo (ground stations, more projects).
+export interface ImageCard extends TitledText {
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface HomePageData {
@@ -80,12 +88,14 @@ export interface HomePageData {
   };
   featuredProjects: FeaturedProject[];
   groundStationsIntro: SectionIntro;
-  groundStations: TitledText[];
+  groundStations: ImageCard[];
   projectsIntro: SectionIntro;
   projects: NumberedProject[];
   sponsorsIntro: SectionIntro;
   sponsors: Sponsor[];
   joinIntro: SectionIntro;
+  joinImage?: string;
+  joinImageAlt?: string;
 }
 
 // ---------- missions ----------

@@ -1,15 +1,26 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ImagePlaceholder from "./ImagePlaceholder";
 import type { SectionIntro } from "@/types/content";
 
-export default function JoinSection({ intro }: { intro: SectionIntro }) {
+interface Props {
+  intro: SectionIntro;
+  image?: string;
+  imageAlt?: string;
+}
+
+export default function JoinSection({ intro, image, imageAlt = "" }: Props) {
   return (
     <section className="relative overflow-hidden bg-slate-900">
-      <ImagePlaceholder
-        label="UVSD team photography"
-        className="absolute inset-0 h-full opacity-40"
-      />
+      {image ? (
+        <Image src={image} alt={imageAlt} fill sizes="100vw" className="object-cover opacity-40" />
+      ) : (
+        <ImagePlaceholder
+          label="UVSD team photography"
+          className="absolute inset-0 h-full opacity-40"
+        />
+      )}
 
       <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/50" />
 
@@ -30,7 +41,7 @@ export default function JoinSection({ intro }: { intro: SectionIntro }) {
           <div className="mt-10 flex flex-wrap gap-4">
             <Link
               href="/opportunities"
-              className="inline-flex items-center gap-3 bg-sky-500 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-sky-400"
+              className="inline-flex items-center gap-3 bg-sky-700 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-sky-800"
             >
               Join UVSD
               <ArrowRight size={17} />

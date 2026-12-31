@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { getMissionSlugs, getMissionBySlug } from "@/sanity/lib/content";
+import type { Metadata } from "next";
+import { getMissionBySlug, getMissionMetadata, getMissionSlugs } from "@/sanity/lib/content";
 import { MissionPage } from "@/components/missions/MissionPage";
 import { PastProjectsHub } from "@/components/missions/PastProjectsHub";
 
@@ -14,6 +15,14 @@ export async function generateStaticParams() {
     ...slugs.map((slug) => ({ slug })),
     { slug: "past-projects" },
   ];
+}
+
+export async function generateMetadata({ params }: MissionRouteProps): Promise<Metadata> {
+  const { slug } = await params;
+  if (slug === "past-projects") return { title: "Past Projects" };
+
+  const mission = await getMissionMetadata(slug);
+  return mission ? { title: mission.title, description: mission.subtitle } : {};
 }
 
 export default async function MissionRoutePage({ params }: MissionRouteProps) {

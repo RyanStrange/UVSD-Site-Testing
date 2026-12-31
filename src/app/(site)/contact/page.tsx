@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getContactPage, getSiteSettings } from "@/sanity/lib/content";
 
 export const metadata: Metadata = {
-  title: "Contact | UVSD",
+  title: "Contact",
   description:
     "Get in touch with the University of Victoria Satellite Design team.",
 };

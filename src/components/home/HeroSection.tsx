@@ -42,7 +42,7 @@ export default function HeroSection({ hero }: { hero: HomePageData["hero"] }) {
                 href={link.href}
                 className={
                   link.primary
-                    ? "inline-flex items-center gap-3 bg-sky-500 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-sky-400"
+                    ? "inline-flex items-center gap-3 bg-sky-700 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-sky-800"
                     : "inline-flex items-center gap-3 border border-white/50 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-white hover:bg-white/15"
                 }
               >

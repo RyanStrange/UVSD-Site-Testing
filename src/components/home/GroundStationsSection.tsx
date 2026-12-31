@@ -1,9 +1,9 @@
-import ImagePlaceholder from "./ImagePlaceholder";
-import type { SectionIntro, TitledText } from "@/types/content";
+import CardImage from "./CardImage";
+import type { ImageCard, SectionIntro } from "@/types/content";
 
 interface Props {
   intro: SectionIntro;
-  projects: TitledText[];
+  projects: ImageCard[];
 }
 
 export default function GroundStationsSection({ intro, projects }: Props) {
@@ -30,9 +30,11 @@ export default function GroundStationsSection({ intro, projects }: Props) {
               key={project.title}
               className="w-[85%] min-w-[85%] snap-start sm:w-[48%] sm:min-w-[48%] lg:w-[32%] lg:min-w-[32%]"
             >
-              <ImagePlaceholder
-                label={`Ground station image 0${index + 1}`}
-                className="aspect-[4/3] min-h-0"
+              <CardImage
+                src={project.image}
+                alt={project.imageAlt}
+                placeholderLabel={`Ground station image 0${index + 1}`}
+                sizes="(max-width: 640px) 85vw, (max-width: 1024px) 48vw, 32vw"
               />
 
               <div className="pt-6">
@@ -52,7 +54,7 @@ export default function GroundStationsSection({ intro, projects }: Props) {
           ))}
         </div>
 
-        <p className="mt-2 text-xs uppercase tracking-widest text-white/35">
+        <p className="mt-2 text-xs uppercase tracking-widest text-white/60">
           Scroll to explore
         </p>
       </div>

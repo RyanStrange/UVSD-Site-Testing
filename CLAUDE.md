@@ -23,15 +23,17 @@ Push to `personal` first and check the test deploy. Push to `origin` only once i
 NEXT_PUBLIC_SANITY_PROJECT_ID=y6keoxrw
 NEXT_PUBLIC_SANITY_DATASET=production
 SANITY_API_READ_TOKEN=<a Viewer token from sanity.io/manage → API → Tokens>
+# Only on the real site's Vercel project:
+SITE_URL=https://<the club's domain>
 ```
 
-Both Vercel projects need the same variables. The build fails without the first two (`Configuration must contain projectId`). Without the token the site still builds and runs, but the studio's Preview tool can't show drafts (`/api/draft-mode/enable` returns 500). The token is secret, so keep the `NEXT_PUBLIC_` prefix off it.
+Both Vercel projects need the same variables. The build fails without the first two (`Configuration must contain projectId`). Without the token the site still builds and runs, but the studio's Preview tool can't show drafts (`/api/draft-mode/enable` returns 500). The token is secret, so keep the `NEXT_PUBLIC_` prefix off it. `SITE_URL` sets the address used in the sitemap and social previews, and it is what lets search engines index the site: without it (test site, previews, local) `robots.txt` disallows everything and pages carry `noindex`.
 
 ## Layout
 
 - `src/app/(site)/` holds the public pages and their layout (header, footer, theme, Tailwind).
 - `src/app/(studio)/studio/` holds the embedded Sanity Studio, with its own bare root layout so the site's styles don't leak in.
-- All site content (text, images, lists, contact details, the Missions menu) comes from Sanity. There is no hard-coded content left besides generic UI labels (button text like "Explore", "Learn more") and the unlinked legacy pages `/alumni`, `/careers`, `/facilities`, `/team`.
+- All site content (text, images, lists, contact details, the Missions menu) comes from Sanity. There is no hard-coded content left besides generic UI labels (button text like "Explore", "Learn more"), page titles in each page's `metadata`, and the 404 page text. The old addresses `/alumni`, `/careers`, `/facilities` and `/team` redirect to their replacements (`next.config.ts`).
 - `src/types/content.ts` defines the content shapes the components take.
 - `src/sanity/lib/content.ts` has every GROQ query, one function per page (`getHomePage`, `getMissions`, …), each returning those shapes. Images come back as CDN URLs of the original files (`asset->url`). Empty fields come back as missing (nulls are stripped), and components show their placeholder when an image is missing.
 - `src/sanity/schemaTypes/`: `pages.ts` (one-off page documents, stored under an ID equal to the type name, like `homePage`), `collections.ts` (list documents sorted by an `order` field), `missionTypes.ts` (missions, sorted by `displayOrder`), `objects.ts` (shared pieces).
@@ -41,6 +43,8 @@ Both Vercel projects need the same variables. The build fails without the first 
 - Components render images with `next/image` (all but `MissionImage.tsx`, which uses a plain `<img>`). `next.config.ts` allows only `cdn.sanity.io` as a remote host.
 - The studio has a **Preview** tab (Sanity's Presentation tool) that shows the site beside the editor, with drafts and click-to-edit. It turns on Next's draft mode through `src/app/api/draft-mode/`. In draft mode, `fetchContent` in `content.ts` reads drafts with the token, skips the cache, and adds stega (invisible click-to-edit markers) to strings, and the layout renders `<VisualEditing />`. Stega would break values the code compares or links to, so `VALUE_FIELD` in `content.ts` lists the field names it skips. Add a field there if code compares it or uses it as a link. `generateStaticParams` can't call `draftMode()`, so it uses `getMissionSlugs()`.
 - `src/sanity/presentation.ts` maps each document type to the pages that show it (the "Used on N pages" banner in the editor) and each route to its main document. Update it when you add a page or start showing a type somewhere new.
+- Metadata: the site layout's `generateMetadata` reads the site name and description from Site Settings (published values, no stega) and sets the title template `%s | UVSD`. The favicon and Apple icon are `src/app/icon.png` and `apple-icon.png`; the social preview image is `src/app/(site)/opengraph-image.png` (it has to sit beside the layout, whose `openGraph` settings would otherwise replace an inherited image). `src/app/sitemap.ts` and `robots.ts` are generated routes.
+- 404s: `src/app/(site)/not-found.tsx` handles `notFound()` (an unknown mission slug) inside the site layout. Unknown addresses use `src/app/global-not-found.tsx` (`experimental.globalNotFound`), because the site and studio have separate root layouts; it renders its own header and footer. Both share `NotFoundContent`.
 - Pages revalidate every 60 seconds (`export const revalidate = 60` in `src/app/(site)/layout.tsx`), so studio edits appear within about a minute without a redeploy.
 
 ## Commands
@@ -48,7 +52,8 @@ Both Vercel projects need the same variables. The build fails without the first 
 - `npm run dev` runs the site at http://localhost:3000 and the studio at http://localhost:3000/studio
 - `npm run build` does a production build. Run it before pushing.
 - `npm run lint`
-- There are no tests. Check changes with `npm run lint`, `npm run build`, and the dev server (`.claude/launch.json` has it as `website`).
+- There are no tests. Check changes with `npm run lint`, `npm run build`, and the dev server (`.claude/launch.json` has it as `website`). `website-prod` runs `next start` on port 3100 after a build, for checking things the dev server can't (redirects, 404s, `next.config.ts` changes without a restart).
+- `npx sanity dataset export production backups/<name>.tar.gz` backs up all content; `backups/` is git-ignored.
 - `npx sanity ...` (or `npx.cmd sanity ...` in PowerShell) runs the Sanity CLI with this project's settings (`sanity.cli.ts` loads `.env.local`). Needs `npx sanity login` once. Useful: `npx sanity dataset export production backup.tar.gz` for a backup, `npx sanity documents query '<GROQ>'` to inspect content.
 
 ## Notes

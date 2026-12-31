@@ -7,6 +7,8 @@ export async function FacilitiesPage() {
 
   return (
     <main className="bg-slate-950">
+      {/* The page's main heading for screen readers; each facility shows its own visible heading. */}
+      <h1 className="sr-only">Facilities</h1>
       {orderedFacilities.map((facility) => (
         <FacilityHero key={facility.name} facility={facility} />
       ))}

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getSponsorsPage } from "@/sanity/lib/content";
 
 export const metadata: Metadata = {
-  title: "Sponsors | UVSD",
+  title: "Sponsors",
   description:
     "Support student-led space technology at the University of Victoria.",
 };
@@ -19,7 +19,7 @@ function ActionButton({
 }) {
   const styles =
     variant === "primary"
-      ? "bg-sky-600 text-white hover:bg-sky-500"
+      ? "bg-sky-700 text-white hover:bg-sky-800"
       : "border border-slate-400 text-slate-900 hover:bg-slate-200";
 
   const className = `inline-flex items-center justify-center gap-3 px-6 py-3 text-sm font-semibold transition ${styles}`;
@@ -80,7 +80,7 @@ export default async function SponsorsPage() {
           <div className="mt-9 flex flex-wrap gap-4">
             <a
               href="#become-a-sponsor"
-              className="inline-flex items-center gap-3 bg-sky-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-sky-500"
+              className="inline-flex items-center gap-3 bg-sky-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-sky-800"
             >
               Become a Sponsor <span aria-hidden="true">→</span>
             </a>

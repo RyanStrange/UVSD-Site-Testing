@@ -16,7 +16,7 @@ export default function SponsorPreview({ intro, sponsors }: Props) {
     <section className="border-t border-white/10 bg-white py-24">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-sky-600">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-sky-700">
             {intro.eyebrow}
           </p>
 

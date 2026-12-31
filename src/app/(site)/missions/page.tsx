@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getMissions, getMissionsPage } from "@/sanity/lib/content";
 import { MissionCard } from "@/components/missions/MissionCard";
+
+export const metadata: Metadata = { title: "Missions & Projects" };
 
 export default async function MissionsIndexPage() {
   const [missions, page] = await Promise.all([getMissions(), getMissionsPage()]);

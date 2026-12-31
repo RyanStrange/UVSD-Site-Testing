@@ -166,6 +166,7 @@ export const homePageType = defineType({
     }),
     { ...intro("sponsorsIntro", "Sponsors section"), group: "sponsors" },
     { ...intro("joinIntro", "Join section"), group: "join" },
+    { ...imageField("joinImage", "Join section background photo", { description: "A team photo works best. Shown dimmed behind the text." }), group: "join" },
   ],
   preview: { prepare: () => ({ title: "Home page" }) },
 });

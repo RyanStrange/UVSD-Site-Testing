@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import ImagePlaceholder from "./ImagePlaceholder";
+import CardImage from "./CardImage";
 import type { NumberedProject, SectionIntro } from "@/types/content";
 
 interface Props {
@@ -29,9 +29,12 @@ export default function ProjectGrid({ intro, projects }: Props) {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {projects.map((project) => (
             <article key={project.title} className="group">
-              <ImagePlaceholder
-                label={`Project ${project.number}`}
-                className="aspect-[4/3] min-h-0 transition duration-500 group-hover:brightness-125"
+              <CardImage
+                src={project.image}
+                alt={project.imageAlt}
+                placeholderLabel={`Project ${project.number}`}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className="transition duration-500 group-hover:brightness-125"
               />
 
               <div className="flex items-center justify-between pt-5">

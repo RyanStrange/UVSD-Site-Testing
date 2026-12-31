@@ -33,8 +33,13 @@ export const titledTextType = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({ name: "description", title: "Text", type: "text", rows: 3 }),
+    // Only the home page's cards (ground stations, more projects) show a photo.
+    {
+      ...imageField("image", "Image"),
+      hidden: ({ document }: { document?: { _type?: string } }) => document?._type !== "homePage",
+    },
   ],
-  preview: { select: { title: "title", subtitle: "description" } },
+  preview: { select: { title: "title", subtitle: "description", media: "image" } },
 });
 
 export const objectTypes = [sectionIntroType, titledTextType];
