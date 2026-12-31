@@ -107,7 +107,8 @@ export const missionType = defineType({
             defineField({
               name: 'url',
               title: 'URL',
-              type: 'url',
+              description: 'A page on this site, like /missions, or a full address starting with https://.',
+              type: 'string',
             }),
           ],
         }),
