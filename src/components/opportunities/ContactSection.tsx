@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { CalendarDays, MapPin, Clock } from "lucide-react";
-import type { MeetingInformation } from "@/data/opportunities/types";
+import type { MeetingInformation } from "@/types/content";
 import { Button } from "@/components/ui/button";
 
 interface Props {

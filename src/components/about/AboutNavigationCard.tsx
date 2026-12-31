@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { AboutNavigationItem } from "@/data/about/types";
+import type { AboutNavigationItem } from "@/types/content";
 
 interface AboutNavigationCardProps {
   item: AboutNavigationItem;

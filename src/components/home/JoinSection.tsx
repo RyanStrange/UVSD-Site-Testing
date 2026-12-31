@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ImagePlaceholder from "./ImagePlaceholder";
+import type { SectionIntro } from "@/types/content";
 
-export default function JoinSection() {
+export default function JoinSection({ intro }: { intro: SectionIntro }) {
   return (
     <section className="relative overflow-hidden bg-slate-900">
       <ImagePlaceholder
@@ -15,18 +16,15 @@ export default function JoinSection() {
       <div className="relative mx-auto max-w-7xl px-6 py-28 sm:px-10 lg:px-16">
         <div className="max-w-3xl">
           <p className="mb-5 text-sm font-semibold uppercase tracking-[0.25em] text-sky-400">
-            Get involved
+            {intro.eyebrow}
           </p>
 
           <h2 className="text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
-            Your place in space starts here.
+            {intro.heading}
           </h2>
 
           <p className="mt-7 max-w-2xl text-lg leading-8 text-white/70">
-            You don&apos;t need to be an aerospace expert to get involved. Join
-            students from across the University of Victoria and build the
-            skills, experience, and technology that make space exploration
-            possible.
+            {intro.body}
           </p>
 
           <div className="mt-10 flex flex-wrap gap-4">

@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { siteData } from "@/data/site";
+import type { SiteSettings } from "@/types/content";
 
-export function Footer() {
-  const { contact } = siteData;
+export function Footer({ settings }: { settings: SiteSettings }) {
+  const { contact } = settings;
 
   return (
     <footer className="bg-slate-950 px-6 py-16 text-white md:px-12 lg:px-20">
@@ -12,7 +12,7 @@ export function Footer() {
           <div>
             <h2 className="text-xl font-semibold">UVSD</h2>
             <p className="mt-4 max-w-xs text-sm leading-6 text-slate-400">
-              {siteData.description}
+              {settings.description}
             </p>
           </div>
 

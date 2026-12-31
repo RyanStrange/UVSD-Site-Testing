@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import type { OpportunitiesPageData } from "@/data/opportunities/types";
+import type { OpportunitiesPageData } from "@/types/content";
 
 interface Props {
   data: OpportunitiesPageData["employment"];
@@ -13,7 +13,7 @@ export default function Employment({ data }: Props) {
         <div className="mx-auto max-w-3xl space-y-8 text-center">
           <div className="space-y-4">
             <p className="text-sm font-semibold uppercase tracking-widest text-primary">
-              Take the next step
+              {data.eyebrow}
             </p>
 
             <h2 className="text-3xl font-bold md:text-5xl">{data.title}</h2>
@@ -46,7 +46,7 @@ export default function Employment({ data }: Props) {
             </div>
           ) : (
             <p className="text-sm text-muted-foreground">
-              Check back for future opportunities.
+              {data.emptyText}
             </p>
           )}
         </div>

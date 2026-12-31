@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import type { MissionImage as MissionGalleryImage } from "@/data/missions/types";
+import type { MissionImage as MissionGalleryImage } from "@/types/content";
 import { MissionImage } from "./MissionImage";
 
 interface MissionGalleryProps {

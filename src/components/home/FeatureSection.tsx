@@ -3,17 +3,9 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ImagePlaceholder from "./ImagePlaceholder";
 
-type FeatureSectionProps = {
-  number: string;
-  eyebrow: string;
-  title: string;
-  description: string;
-  image: string | null;
-  imageAlt: string;
-  href: string;
-  buttonText: string;
-  alignment?: "left" | "right";
-};
+import type { FeaturedProject } from "@/types/content";
+
+type FeatureSectionProps = FeaturedProject;
 
 export default function FeatureSection({
   number,

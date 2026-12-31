@@ -1,4 +1,4 @@
-import type { Mission } from "@/data/missions/types";
+import type { Mission } from "@/types/content";
 
 interface MissionHeroProps {
   mission: Pick<Mission, "title" | "subtitle" | "status" | "heroImage">;

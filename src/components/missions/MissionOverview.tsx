@@ -1,4 +1,4 @@
-import type { Mission } from "@/data/missions/types";
+import type { Mission } from "@/types/content";
 import { MissionImage } from "./MissionImage";
 
 interface MissionOverviewProps {

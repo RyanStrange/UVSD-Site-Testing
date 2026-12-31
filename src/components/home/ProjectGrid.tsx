@@ -1,30 +1,33 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { otherProjects } from "@/data/home";
 import ImagePlaceholder from "./ImagePlaceholder";
+import type { NumberedProject, SectionIntro } from "@/types/content";
 
-export default function ProjectGrid() {
+interface Props {
+  intro: SectionIntro;
+  projects: NumberedProject[];
+}
+
+export default function ProjectGrid({ intro, projects }: Props) {
   return (
     <section className="border-t border-white/10 bg-slate-950 py-24">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
         <div className="mb-12 max-w-3xl">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-sky-400">
-            Research and development
+            {intro.eyebrow}
           </p>
 
           <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            More projects. More possibilities.
+            {intro.heading}
           </h2>
 
           <p className="mt-6 text-lg leading-8 text-white/65">
-            From spacecraft subsystems to experimental technologies, UVSD
-            provides opportunities for students to explore a wide range of
-            engineering challenges.
+            {intro.body}
           </p>
         </div>
 
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {otherProjects.map((project) => (
+          {projects.map((project) => (
             <article key={project.title} className="group">
               <ImagePlaceholder
                 label={`Project ${project.number}`}

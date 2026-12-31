@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { navigation } from "@/lib/navigation";
+import type { NavItem } from "@/types/content";
 
 import {
   NavigationMenu,
@@ -10,7 +10,7 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 
-export function DesktopNav() {
+export function DesktopNav({ navigation }: { navigation: NavItem[] }) {
   return (
     <NavigationMenu
       viewport={false}

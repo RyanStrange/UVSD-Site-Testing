@@ -26,15 +26,20 @@ Both Vercel projects need the same two variables. The build fails without them (
 
 - `src/app/(site)/` holds the public pages and their layout (header, footer, theme, Tailwind).
 - `src/app/(studio)/studio/` holds the embedded Sanity Studio, with its own bare root layout so the site's styles don't leak in.
-- `src/sanity/` holds the Sanity client, queries, and mappers from Sanity documents to the site's types (`src/sanity/lib/missions.ts`).
-- `src/sanity/schemaTypes/` holds the Studio schema. When you change a schema, update the GROQ query and mapper in `src/sanity/lib/` to match.
-- `src/data/` holds hard-coded content. Missions now come from Sanity. The rest is still static.
+- All site content (text, images, lists, contact details, the Missions menu) comes from Sanity. There is no hard-coded content left besides generic UI labels (button text like "Explore", "Learn more") and the unlinked legacy pages `/alumni`, `/careers`, `/facilities`, `/team`.
+- `src/types/content.ts` defines the content shapes the components take.
+- `src/sanity/lib/content.ts` has every GROQ query, one function per page (`getHomePage`, `getMissions`, …), each returning those shapes. Images come back as CDN URLs of the original files (`asset->url`). Empty fields come back as missing (nulls are stripped), and components show their placeholder when an image is missing.
+- `src/sanity/schemaTypes/`: `pages.ts` (one-off page documents, stored under an ID equal to the type name, like `homePage`), `collections.ts` (list documents sorted by an `order` field), `missionTypes.ts` (missions, sorted by `displayOrder`), `objects.ts` (shared pieces).
+- `src/sanity/structure.ts` lays out the studio sidebar by page. `sanity.config.ts` stops one-off pages from being created, duplicated or deleted.
+- When you add or change a field: update the schema, the query in `content.ts`, the type in `content.ts` (types), and the component.
+- Pages revalidate every 60 seconds (`export const revalidate = 60` in `src/app/(site)/layout.tsx`), so studio edits appear within about a minute without a redeploy.
 
 ## Commands
 
 - `npm run dev` runs the site at http://localhost:3000 and the studio at http://localhost:3000/studio
 - `npm run build` does a production build. Run it before pushing.
 - `npm run lint`
+- `npx sanity ...` (or `npx.cmd sanity ...` in PowerShell) runs the Sanity CLI with this project's settings (`sanity.cli.ts` loads `.env.local`). Needs `npx sanity login` once. Useful: `npx sanity dataset export production backup.tar.gz` for a backup, `npx sanity documents query '<GROQ>'` to inspect content.
 
 ## Notes
 

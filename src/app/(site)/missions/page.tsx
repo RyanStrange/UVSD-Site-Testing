@@ -1,21 +1,22 @@
 import Link from "next/link";
-import { missions } from "@/data/missions";
+import { getMissions, getMissionsPage } from "@/sanity/lib/content";
 import { MissionCard } from "@/components/missions/MissionCard";
 
-export default function MissionsIndexPage() {
+export default async function MissionsIndexPage() {
+  const [missions, page] = await Promise.all([getMissions(), getMissionsPage()]);
+
   return (
     <main>
       <section className="bg-slate-950 px-6 pb-20 pt-36 text-white md:px-12 md:pb-28 lg:px-20">
         <div className="mx-auto max-w-7xl">
           <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">
-            University of Victoria Satellite Design
+            {page.hubHero.eyebrow}
           </p>
           <h1 className="text-5xl font-semibold tracking-tight md:text-7xl">
-            Missions & Projects
+            {page.hubHero.heading}
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-white/70">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Discover
-            the missions and technical projects developed by UVSD students.
+            {page.hubHero.body}
           </p>
         </div>
       </section>
@@ -25,10 +26,10 @@ export default function MissionsIndexPage() {
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
-                Featured missions
+                {page.hubFeatured.heading}
               </h2>
               <p className="mt-3 text-slate-600 dark:text-slate-300">
-                Explore our current and completed missions.
+                {page.hubFeatured.body}
               </p>
             </div>
             <Link

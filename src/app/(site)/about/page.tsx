@@ -1,10 +1,12 @@
 import { AboutPage } from "@/components/about/AboutPage";
-import { aboutLandingData } from "@/data/about";
+import { getAboutPage } from "@/sanity/lib/content";
 
-export default function Page() {
+export default async function Page() {
+  const about = await getAboutPage();
+
   return (
     <>
-      <AboutPage about={aboutLandingData} />
+      <AboutPage about={about} />
     </>
   );
 }

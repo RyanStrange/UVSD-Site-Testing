@@ -1,30 +1,31 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { sponsors } from "@/data/sponsors";
+import type { SectionIntro, Sponsor } from "@/types/content";
 
-export default function SponsorPreview() {
-  const displaySponsors = sponsors
-    .filter((sponsor) => !sponsor.logo.toLowerCase().endsWith(".tif"))
-    .slice(0, 8);
+interface Props {
+  intro: SectionIntro;
+  // Already limited to the (up to 8) sponsors marked to show on the home page.
+  sponsors: Sponsor[];
+}
+
+export default function SponsorPreview({ intro, sponsors }: Props) {
+  const displaySponsors = sponsors.filter((sponsor) => sponsor.logo);
 
   return (
     <section className="border-t border-white/10 bg-white py-24">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
         <div className="mx-auto max-w-3xl text-center">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-sky-600">
-            Our supporters
+            {intro.eyebrow}
           </p>
 
           <h2 className="text-4xl font-bold tracking-tight text-slate-950 sm:text-5xl">
-            Building the future, together.
+            {intro.heading}
           </h2>
 
           <p className="mt-6 text-lg leading-8 text-slate-600">
-            UVSD relies on the support of sponsors, donors, university partners,
-            and the community. Their contributions help students access the
-            tools, hardware, and opportunities needed to develop real aerospace
-            technology.
+            {intro.body}
           </p>
         </div>
 
@@ -36,7 +37,7 @@ export default function SponsorPreview() {
             >
               <div className="relative h-16 w-full">
                 <Image
-                  src={sponsor.logo}
+                  src={sponsor.logo!}
                   alt={`${sponsor.name} logo`}
                   fill
                   sizes="(max-width: 640px) 40vw, 20vw"

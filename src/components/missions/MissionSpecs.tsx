@@ -1,4 +1,4 @@
-import type { MissionSpec } from "@/data/missions/types";
+import type { MissionSpec } from "@/types/content";
 
 interface MissionSpecsProps {
   specifications?: MissionSpec[];

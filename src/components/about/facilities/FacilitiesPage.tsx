@@ -1,7 +1,8 @@
-import { facilities } from "@/data/about/facilities";
+import { getFacilities } from "@/sanity/lib/content";
 import { FacilityHero } from "./FacilityHero";
 
-export function FacilitiesPage() {
+export async function FacilitiesPage() {
+  const facilities = await getFacilities();
   const orderedFacilities = [...facilities].sort((a, b) => a.order - b.order);
 
   return (

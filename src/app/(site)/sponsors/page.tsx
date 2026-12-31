@@ -1,45 +1,12 @@
 import Image from "next/image";
 import type { Metadata } from "next";
-import { sponsors, sponsorPageData } from "@/data/sponsors";
+import { getSponsorsPage } from "@/sanity/lib/content";
 
 export const metadata: Metadata = {
   title: "Sponsors | UVSD",
   description:
     "Support student-led space technology at the University of Victoria.",
 };
-
-const supportAreas = [
-  {
-    title: "Satellite Hardware",
-    description:
-      "Developing and building the hardware that makes student satellite missions possible.",
-  },
-  {
-    title: "Ground Station Infrastructure",
-    description:
-      "Building the systems needed to communicate with and support spacecraft.",
-  },
-  {
-    title: "Testing and Manufacturing",
-    description:
-      "Supporting prototyping, testing, fabrication, and integration.",
-  },
-  {
-    title: "Tools and Equipment",
-    description:
-      "Providing students with the tools and equipment needed to develop practical skills.",
-  },
-  {
-    title: "Workshops and Training",
-    description:
-      "Giving students opportunities to learn technical skills and work with new technologies.",
-  },
-  {
-    title: "Outreach and Travel",
-    description:
-      "Supporting educational events, conferences, testing trips, and other team activities.",
-  },
-];
 
 function ActionButton({
   href,
@@ -83,9 +50,12 @@ function ActionButton({
   );
 }
 
-export default function SponsorsPage() {
-  const sponsorEmail = sponsorPageData.managementEmail
-    ? `mailto:${sponsorPageData.managementEmail}?subject=Sponsorship%20Inquiry`
+export default async function SponsorsPage() {
+  const page = await getSponsorsPage();
+  const { sponsors, supportAreas } = page;
+
+  const sponsorEmail = page.contactEmail
+    ? `mailto:${page.contactEmail}?subject=Sponsorship%20Inquiry`
     : null;
 
   return (
@@ -96,17 +66,15 @@ export default function SponsorsPage() {
 
         <div className="relative z-10 mx-auto w-full max-w-7xl">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">
-            Support UVSD
+            {page.hero.eyebrow}
           </p>
 
           <h1 className="max-w-3xl text-5xl font-semibold tracking-tight md:text-7xl">
-            Help build what comes next.
+            {page.hero.heading}
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            Your support helps University of Victoria students develop practical
-            engineering skills and build the technologies behind future space
-            missions.
+            {page.hero.body}
           </p>
 
           <div className="mt-9 flex flex-wrap gap-4">
@@ -132,18 +100,15 @@ export default function SponsorsPage() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-sky-700 dark:text-sky-400">
-              Our Partners
+              {page.sponsorsIntro.eyebrow}
             </p>
 
             <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">
-              Our Sponsors
+              {page.sponsorsIntro.heading}
             </h2>
 
             <p className="mt-6 leading-7 text-slate-600 dark:text-slate-300">
-              UVSD is grateful for the organizations and individuals who support
-              our work. Their contributions help provide students with
-              opportunities to develop, build, and test real aerospace
-              technologies.
+              {page.sponsorsIntro.body}
             </p>
           </div>
 
@@ -152,13 +117,15 @@ export default function SponsorsPage() {
               {sponsors.map((sponsor) => {
                 const logo = (
                   <div className="relative flex h-32 items-center justify-center bg-white p-6 transition hover:shadow-md">
-                    <Image
-                      src={sponsor.logo}
-                      alt={`${sponsor.name} logo`}
-                      fill
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                      className="object-contain p-6"
-                    />
+                    {sponsor.logo && (
+                      <Image
+                        src={sponsor.logo}
+                        alt={`${sponsor.name} logo`}
+                        fill
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                        className="object-contain p-6"
+                      />
+                    )}
                   </div>
                 );
 
@@ -193,17 +160,15 @@ export default function SponsorsPage() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-sky-700 dark:text-sky-400">
-              Making an Impact
+              {page.impactIntro.eyebrow}
             </p>
 
             <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">
-              What your support makes possible.
+              {page.impactIntro.heading}
             </h2>
 
             <p className="mt-6 leading-7 text-slate-600 dark:text-slate-300">
-              Contributions help give students access to the resources,
-              equipment, and experiences needed to take ideas from the drawing
-              board to real-world engineering projects.
+              {page.impactIntro.body}
             </p>
           </div>
 
@@ -236,20 +201,19 @@ export default function SponsorsPage() {
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-8 md:flex-row md:items-center">
           <div className="max-w-2xl">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-sky-700 dark:text-sky-400">
-              Make a Contribution
+              {page.donateIntro.eyebrow}
             </p>
 
             <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">
-              Support student spaceflight.
+              {page.donateIntro.heading}
             </h2>
 
             <p className="mt-5 leading-7 text-slate-600 dark:text-slate-300">
-              Every contribution helps UVSD students gain hands-on experience
-              while developing technologies for space exploration and research.
+              {page.donateIntro.body}
             </p>
           </div>
 
-          <ActionButton href={sponsorPageData.donationUrl}>
+          <ActionButton href={page.donationUrl}>
             Donate to UVSD
           </ActionButton>
         </div>
@@ -263,25 +227,22 @@ export default function SponsorsPage() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-3xl">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">
-              Work With Us
+              {page.becomeIntro.eyebrow}
             </p>
 
             <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">
-              Become a Sponsor.
+              {page.becomeIntro.heading}
             </h2>
 
             <p className="mt-6 leading-7 text-slate-300">
-              Partner with UVSD to support student-led engineering, technical
-              development, and the next generation of aerospace talent. We
-              welcome organizations and individuals interested in supporting our
-              projects and students.
+              {page.becomeIntro.body}
             </p>
 
             <div className="mt-9 flex flex-wrap gap-4">
               <ActionButton href={sponsorEmail}>Contact UVSD</ActionButton>
 
               <ActionButton
-                href={sponsorPageData.sponsorshipPackageUrl}
+                href={page.sponsorshipPackageUrl}
                 variant="secondary"
               >
                 Download Sponsorship Package

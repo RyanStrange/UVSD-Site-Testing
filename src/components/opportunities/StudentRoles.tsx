@@ -1,11 +1,13 @@
-import type { StudentRole } from "@/data/opportunities/types";
+import type { SectionIntro, StudentRole } from "@/types/content";
 import RoleCard from "./RoleCard";
 
 interface Props {
+  intro: SectionIntro;
+  footnote?: string;
   roles: StudentRole[];
 }
 
-export default function StudentRoles({ roles }: Props) {
+export default function StudentRoles({ intro, footnote, roles }: Props) {
   const sortedRoles = [...roles].sort((a, b) => a.order - b.order);
 
   return (
@@ -13,15 +15,13 @@ export default function StudentRoles({ roles }: Props) {
       <div className="container mx-auto space-y-12 px-6">
         <div className="max-w-2xl space-y-4">
           <p className="text-sm font-semibold uppercase tracking-widest text-primary">
-            Find your place
+            {intro.eyebrow}
           </p>
 
-          <h2 className="text-3xl font-bold md:text-5xl">Find Your Team</h2>
+          <h2 className="text-3xl font-bold md:text-5xl">{intro.heading}</h2>
 
           <p className="text-lg text-muted-foreground">
-            There are many ways to contribute to UVSD. Whether you&apos;re
-            interested in engineering, software, research, or outreach,
-            there&apos;s a place for you.
+            {intro.body}
           </p>
         </div>
 
@@ -32,8 +32,7 @@ export default function StudentRoles({ roles }: Props) {
         </div>
 
         <p className="text-center text-sm text-muted-foreground">
-          You don&apos;t need to be an expert to get started. We&apos;re here to
-          learn and build together.
+          {footnote}
         </p>
       </div>
     </section>

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Personnel } from "@/data/about/types";
+import type { Personnel } from "@/types/content";
 
 interface PersonnelCardProps {
   person: Personnel;

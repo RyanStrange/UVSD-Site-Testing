@@ -3,8 +3,9 @@ import Link from "next/link";
 
 import { DesktopNav } from "./DesktopNav";
 import { MobileNav } from "./MobileNav";
+import type { NavItem } from "@/types/content";
 
-export default function Header() {
+export default function Header({ navigation }: { navigation: NavItem[] }) {
   return (
     <header className="w-full fixed z-50 flex items-stretch">
       <Link href="/">
@@ -17,8 +18,8 @@ export default function Header() {
         />
       </Link>
 
-      <DesktopNav />
-      <MobileNav />
+      <DesktopNav navigation={navigation} />
+      <MobileNav navigation={navigation} />
     </header>
   );
 }

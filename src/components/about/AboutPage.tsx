@@ -1,4 +1,4 @@
-import type { About } from "@/data/about/types";
+import type { About } from "@/types/content";
 import { AboutHero } from "./AboutHero";
 import { AboutOverview } from "./AboutOverview";
 import { AboutNavigation } from "./AboutNavigation";
@@ -18,7 +18,10 @@ export function AboutPage({ about }: AboutPageProps) {
 
       <AboutOverview overview={about.overview} />
 
-      <AboutNavigation items={about.navigation} />
+      <AboutNavigation
+        heading={about.navigationHeading}
+        items={about.navigation}
+      />
     </main>
   );
 }

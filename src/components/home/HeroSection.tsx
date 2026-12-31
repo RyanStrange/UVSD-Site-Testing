@@ -1,36 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import type { HomePageData } from "@/types/content";
 
-const heroLinks = [
-  {
-    label: "Explore Missions",
-    href: "/missions",
-    primary: true,
-  },
-  {
-    label: "Join UVSD",
-    href: "/opportunities",
-    primary: false,
-  },
-  {
-    label: "Support UVSD",
-    href: "/sponsors",
-    primary: false,
-  },
-];
 // min-h-[calc(100svh-5rem)]
-export default function HeroSection() {
+export default function HeroSection({ hero }: { hero: HomePageData["hero"] }) {
   return (
     <section className="relative flex min-h-screen items-end overflow-hidden bg-slate-950">
-      <Image
-        src="/ORCASat-Hero-Image.jpg"
-        alt="ORCASat with Earth in the background"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-center motion-reduce:animate-none animate-[hero-zoom_20s_ease-in-out_infinite_alternate]"
-      />
+      {hero.image && (
+        <Image
+          src={hero.image}
+          alt={hero.imageAlt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center motion-reduce:animate-none animate-[hero-zoom_20s_ease-in-out_infinite_alternate]"
+        />
+      )}
 
       {/* <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/10" /> */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
@@ -38,11 +24,11 @@ export default function HeroSection() {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-8 pt-32 sm:px-10 sm:pb-32 lg:px-16">
         <div className="max-w-4xl">
           <p className="mb-6 text-sm font-semibold uppercase tracking-[0.3em] text-sky-300">
-            University of Victoria
+            {hero.eyebrow}
           </p>
 
           <h1 className="max-w-4xl text-5xl font-bold tracking-tight text-white sm:text-6xl ">
-            UVic Satellite Design
+            {hero.title}
           </h1>
 
           {/* <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80 sm:text-xl">
@@ -50,7 +36,7 @@ export default function HeroSection() {
           </p> */}
 
           <div className="mt-10 flex flex-wrap gap-4">
-            {heroLinks.map((link) => (
+            {hero.links.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}

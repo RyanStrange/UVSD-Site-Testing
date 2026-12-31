@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Mission, PastProject } from "@/data/missions/types";
+import type { Mission, PastProject } from "@/types/content";
 import { MissionImage } from "./MissionImage";
 
 type MissionCardProps = {

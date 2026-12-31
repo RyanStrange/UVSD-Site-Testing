@@ -1,11 +1,12 @@
-import type { Workshop } from "@/data/opportunities/types";
+import type { SectionIntro, Workshop } from "@/types/content";
 import WorkshopCard from "./WorkshopCard";
 
 interface Props {
+  intro: SectionIntro;
   workshops: Workshop[];
 }
 
-export default function Workshops({ workshops }: Props) {
+export default function Workshops({ intro, workshops }: Props) {
   const sortedWorkshops = [...workshops].sort((a, b) => a.order - b.order);
 
   return (
@@ -13,14 +14,13 @@ export default function Workshops({ workshops }: Props) {
       <div className="container mx-auto space-y-12 px-6">
         <div className="max-w-2xl space-y-4">
           <p className="text-sm font-semibold uppercase tracking-widest text-primary">
-            Learn by doing
+            {intro.eyebrow}
           </p>
 
-          <h2 className="text-3xl font-bold md:text-5xl">Develop New Skills</h2>
+          <h2 className="text-3xl font-bold md:text-5xl">{intro.heading}</h2>
 
           <p className="text-lg text-muted-foreground">
-            UVSD provides opportunities to develop practical technical skills
-            through workshops and hands-on training.
+            {intro.body}
           </p>
         </div>
 

@@ -1,4 +1,4 @@
-import type { Facility } from "@/data/about/types";
+import type { Facility } from "@/types/content";
 
 interface FacilityHeroProps {
   facility: Facility;
@@ -8,9 +8,11 @@ export function FacilityHero({ facility }: FacilityHeroProps) {
   return (
     <section
       className="relative flex min-h-[65svh] items-end overflow-hidden bg-slate-950 bg-cover bg-center px-6 pb-16 pt-32 text-white md:px-12 lg:px-20"
-      style={{
-        backgroundImage: `url("${facility.image}")`,
-      }}
+      style={
+        facility.image
+          ? { backgroundImage: `url("${facility.image}")` }
+          : undefined
+      }
     >
       {/* Dark overlay for text contrast */}
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-slate-950/10" />

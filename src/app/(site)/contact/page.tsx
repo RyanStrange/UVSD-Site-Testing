@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { siteData } from "@/data/site";
+import { getContactPage, getSiteSettings } from "@/sanity/lib/content";
 
 export const metadata: Metadata = {
   title: "Contact | UVSD",
@@ -47,8 +47,13 @@ function ContactLink({
   );
 }
 
-export default function ContactPage() {
-  const { contact } = siteData;
+export default async function ContactPage() {
+  const [page, settings] = await Promise.all([
+    getContactPage(),
+    getSiteSettings(),
+  ]);
+  const { contact } = settings;
+  const { cards } = page;
 
   const sponsorEmail = contact.sponsorEmail ?? contact.managementEmail;
 
@@ -58,17 +63,15 @@ export default function ContactPage() {
       <section className="bg-slate-950 px-6 py-24 text-white md:px-12 md:py-32 lg:px-20">
         <div className="mx-auto max-w-7xl">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-sky-400">
-            Contact UVSD
+            {page.hero.eyebrow}
           </p>
 
           <h1 className="max-w-3xl text-5xl font-semibold tracking-tight md:text-7xl">
-            Get in touch.
+            {page.hero.heading}
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            Whether you&apos;re interested in joining the team, learning about
-            our projects, or exploring a potential partnership, we&apos;d love
-            to hear from you.
+            {page.hero.body}
           </p>
         </div>
       </section>
@@ -78,23 +81,23 @@ export default function ContactPage() {
         <div className="mx-auto max-w-7xl">
           <div className="max-w-2xl">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-sky-700 dark:text-sky-400">
-              Reach Out
+              {page.optionsIntro.eyebrow}
             </p>
 
             <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">
-              How can we help?
+              {page.optionsIntro.heading}
             </h2>
 
             <p className="mt-5 leading-7 text-slate-600 dark:text-slate-400">
-              Choose the contact method that best fits your inquiry.
+              {page.optionsIntro.body}
             </p>
           </div>
 
           <div className="mt-16 grid gap-x-12 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
             {/* General inquiries */}
             <ContactCard
-              title="General Inquiries"
-              description="Questions about UVSD, our projects, or the team? Get in touch with us."
+              title={cards.general.title}
+              description={cards.general.description}
             >
               {contact.generalEmail && (
                 <ContactLink href={`mailto:${contact.generalEmail}`}>
@@ -117,8 +120,8 @@ export default function ContactPage() {
 
             {/* Joining */}
             <ContactCard
-              title="Join UVSD"
-              description="Interested in getting involved? Students from a variety of disciplines and experience levels are welcome."
+              title={cards.join.title}
+              description={cards.join.description}
             >
               {contact.joinFormUrl ? (
                 <ContactLink href={contact.joinFormUrl}>
@@ -133,8 +136,8 @@ export default function ContactPage() {
 
             {/* Sponsorship */}
             <ContactCard
-              title="Sponsorship"
-              description="Interested in supporting student-led space technology? We'd be happy to discuss sponsorship opportunities."
+              title={cards.sponsorship.title}
+              description={cards.sponsorship.description}
             >
               {sponsorEmail ? (
                 <ContactLink
@@ -153,8 +156,8 @@ export default function ContactPage() {
 
             {/* Social media */}
             <ContactCard
-              title="Instagram"
-              description="Follow our work, see project updates, and get a look at what our team is building."
+              title={cards.instagram.title}
+              description={cards.instagram.description}
             >
               {contact.instagramUrl ? (
                 <ContactLink href={contact.instagramUrl}>
@@ -168,8 +171,8 @@ export default function ContactPage() {
             </ContactCard>
 
             <ContactCard
-              title="LinkedIn"
-              description="Connect with UVSD and keep up with our projects, opportunities, and team news."
+              title={cards.linkedin.title}
+              description={cards.linkedin.description}
             >
               {contact.linkedinUrl ? (
                 <ContactLink href={contact.linkedinUrl}>

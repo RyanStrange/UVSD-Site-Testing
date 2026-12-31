@@ -1,28 +1,31 @@
 import ImagePlaceholder from "./ImagePlaceholder";
-import { groundStationProjects } from "@/data/home";
+import type { SectionIntro, TitledText } from "@/types/content";
 
-export default function GroundStationsSection() {
+interface Props {
+  intro: SectionIntro;
+  projects: TitledText[];
+}
+
+export default function GroundStationsSection({ intro, projects }: Props) {
   return (
     <section className="border-t border-white/10 bg-slate-900 py-24">
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-16">
         <div className="mb-12 max-w-3xl">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-sky-400">
-            Beyond the spacecraft
+            {intro.eyebrow}
           </p>
 
           <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-            Ground Stations
+            {intro.heading}
           </h2>
 
           <p className="mt-6 text-lg leading-8 text-white/65">
-            Space missions depend on more than the spacecraft itself. UVSD
-            students work on ground station technology and infrastructure,
-            including portable systems and S-band communications development.
+            {intro.body}
           </p>
         </div>
 
         <div className="-mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-6 sm:mx-0 sm:px-0">
-          {groundStationProjects.map((project, index) => (
+          {projects.map((project, index) => (
             <article
               key={project.title}
               className="w-[85%] min-w-[85%] snap-start sm:w-[48%] sm:min-w-[48%] lg:w-[32%] lg:min-w-[32%]"

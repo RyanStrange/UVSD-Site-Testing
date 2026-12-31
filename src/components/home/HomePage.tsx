@@ -4,26 +4,31 @@ import GroundStationsSection from "./GroundStationsSection";
 import ProjectGrid from "./ProjectGrid";
 import SponsorPreview from "./SponsorPreview";
 import JoinSection from "./JoinSection";
-import { featuredProjects } from "@/data/home";
+import { getHomePage } from "@/sanity/lib/content";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const home = await getHomePage();
+
   return (
     <main>
-      <HeroSection />
+      <HeroSection hero={home.hero} />
 
       <div id="missions">
-        {featuredProjects.map((project) => (
+        {home.featuredProjects.map((project) => (
           <FeatureSection key={project.title} {...project} />
         ))}
       </div>
 
-      <GroundStationsSection />
+      <GroundStationsSection
+        intro={home.groundStationsIntro}
+        projects={home.groundStations}
+      />
 
-      <ProjectGrid />
+      <ProjectGrid intro={home.projectsIntro} projects={home.projects} />
 
-      <SponsorPreview />
+      <SponsorPreview intro={home.sponsorsIntro} sponsors={home.sponsors} />
 
-      <JoinSection />
+      <JoinSection intro={home.joinIntro} />
     </main>
   );
 }

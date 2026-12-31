@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getMissions, getMissionBySlug } from "@/sanity/lib/missions";
+import { getMissions, getMissionBySlug } from "@/sanity/lib/content";
 import { MissionPage } from "@/components/missions/MissionPage";
 import { PastProjectsHub } from "@/components/missions/PastProjectsHub";
 

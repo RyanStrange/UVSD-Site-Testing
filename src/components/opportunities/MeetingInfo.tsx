@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { CalendarDays, MapPin, Clock } from "lucide-react";
-import type { MeetingInformation } from "@/data/opportunities/types";
+import type { MeetingInformation, SectionIntro } from "@/types/content";
 import { Button } from "@/components/ui/button";
 
 interface Props {
+  intro: SectionIntro;
   data: MeetingInformation;
 }
 
-export default function MeetingInfo({ data }: Props) {
+export default function MeetingInfo({ intro, data }: Props) {
   const details = [
     {
       label: "Schedule",
@@ -27,14 +28,13 @@ export default function MeetingInfo({ data }: Props) {
         <div className="grid gap-12 md:grid-cols-2 md:items-center">
           <div className="space-y-5">
             <p className="text-sm font-semibold uppercase tracking-widest text-primary">
-              Get involved
+              {intro.eyebrow}
             </p>
 
-            <h2 className="text-3xl font-bold md:text-5xl">Meet the Team</h2>
+            <h2 className="text-3xl font-bold md:text-5xl">{intro.heading}</h2>
 
             <p className="text-lg leading-relaxed text-muted-foreground">
-              Come meet fellow students, learn about our projects, and discover
-              how you can contribute to UVSD.
+              {intro.body}
             </p>
           </div>
 

@@ -1,4 +1,4 @@
-import type { Personnel } from "@/data/about/types";
+import type { Personnel } from "@/types/content";
 import { PersonnelCard } from "./PersonnelCard";
 
 interface PersonnelSectionProps {

@@ -1,4 +1,4 @@
-import type { Mission } from "@/data/missions/types";
+import type { Mission } from "@/types/content";
 import { MissionHero } from "./MissionHero";
 import { MissionOverview } from "./MissionOverview";
 import { MissionSpecs } from "./MissionSpecs";

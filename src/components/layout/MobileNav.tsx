@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 
-import { navigation } from "@/lib/navigation";
+import type { NavItem } from "@/types/content";
 
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
@@ -15,7 +15,7 @@ import {
 
 import { ChevronDown, Menu } from "lucide-react";
 
-export function MobileNav() {
+export function MobileNav({ navigation }: { navigation: NavItem[] }) {
   const [openItems, setOpenItems] = useState<string[]>([]);
   const [sheetOpen, setSheetOpen] = useState(false);
 
