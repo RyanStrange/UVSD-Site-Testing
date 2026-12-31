@@ -1,4 +1,6 @@
+import { draftMode } from "next/headers";
 import { sanityClient } from "./client";
+import { readToken } from "./token";
 import type {
   About,
   ContactPageData,
@@ -32,8 +34,37 @@ function withoutNulls<T>(value: unknown): T {
   return value as T;
 }
 
+// Fields the code reads as values (compares, or uses as links) rather than only
+// showing. Click-to-edit markers are invisible characters added to strings, so
+// they must stay out of these or the comparisons and links would break.
+const VALUE_FIELD = /(href|url|email|slug|category|alignment)$/i;
+
+// In draft mode (the studio's Presentation tool) queries read unpublished drafts,
+// skip the cache, and carry click-to-edit markers. Otherwise they read the
+// published content through the CDN, cached for the page's revalidate time.
 async function fetchContent<T>(query: string, params: Record<string, unknown> = {}): Promise<T> {
-  return withoutNulls<T>(await sanityClient.fetch(query, params));
+  const { isEnabled: isDraft } = await draftMode();
+
+  if (!isDraft) {
+    return withoutNulls<T>(await sanityClient.fetch(query, params));
+  }
+
+  const draftClient = sanityClient.withConfig({
+    token: readToken,
+    useCdn: false,
+    perspective: "drafts",
+    stega: {
+      enabled: true,
+      studioUrl: "/studio",
+      filter: (props) => {
+        const key = props.sourcePath.at(-1);
+        if (typeof key === "string" && VALUE_FIELD.test(key)) return false;
+        return props.filterDefault(props);
+      },
+    },
+  });
+
+  return withoutNulls<T>(await draftClient.fetch(query, params, { cache: "no-store" }));
 }
 
 // Two-digit numbers (01, 02, …) for numbered cards, from their position.
@@ -163,6 +194,12 @@ export async function getMissions(): Promise<Mission[]> {
   return fetchContent<Mission[]>(
     `*[_type == "mission" && defined(slug.current)] | order(displayOrder asc, title asc) ${missionProjection}`,
   );
+}
+
+// Published mission slugs, for generateStaticParams. That runs at build time,
+// outside any request, where draftMode() can't be called, so this skips fetchContent.
+export async function getMissionSlugs(): Promise<string[]> {
+  return sanityClient.fetch<string[]>(`*[_type == "mission" && defined(slug.current)].slug.current`);
 }
 
 export async function getMissionBySlug(slug: string): Promise<Mission | undefined> {

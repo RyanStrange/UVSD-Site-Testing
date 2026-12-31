@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getMissions, getMissionBySlug } from "@/sanity/lib/content";
+import { getMissionSlugs, getMissionBySlug } from "@/sanity/lib/content";
 import { MissionPage } from "@/components/missions/MissionPage";
 import { PastProjectsHub } from "@/components/missions/PastProjectsHub";
 
@@ -8,10 +8,10 @@ interface MissionRouteProps {
 }
 
 export async function generateStaticParams() {
-  const missions = await getMissions();
+  const slugs = await getMissionSlugs();
 
   return [
-    ...missions.map((mission) => ({ slug: mission.slug })),
+    ...slugs.map((slug) => ({ slug })),
     { slug: "past-projects" },
   ];
 }

@@ -22,9 +22,10 @@ Push to `personal` first and check the test deploy. Push to `origin` only once i
 ```
 NEXT_PUBLIC_SANITY_PROJECT_ID=y6keoxrw
 NEXT_PUBLIC_SANITY_DATASET=production
+SANITY_API_READ_TOKEN=<a Viewer token from sanity.io/manage → API → Tokens>
 ```
 
-Both Vercel projects need the same two variables. The build fails without them (`Configuration must contain projectId`).
+Both Vercel projects need the same variables. The build fails without the first two (`Configuration must contain projectId`). Without the token the site still builds and runs, but the studio's Preview tool can't show drafts (`/api/draft-mode/enable` returns 500). The token is secret, so keep the `NEXT_PUBLIC_` prefix off it.
 
 ## Layout
 
@@ -38,6 +39,8 @@ Both Vercel projects need the same two variables. The build fails without them (
 - When you add or change a field: update the schema, the query in `content.ts`, the type in `content.ts` (types), and the component.
 - `src/app/(site)/missions/[slug]/page.tsx` serves every mission by its Sanity slug, plus the reserved slug `past-projects`, which shows the past projects hub. Don't give a mission that slug.
 - Components render images with `next/image` (all but `MissionImage.tsx`, which uses a plain `<img>`). `next.config.ts` allows only `cdn.sanity.io` as a remote host.
+- The studio has a **Preview** tab (Sanity's Presentation tool) that shows the site beside the editor, with drafts and click-to-edit. It turns on Next's draft mode through `src/app/api/draft-mode/`. In draft mode, `fetchContent` in `content.ts` reads drafts with the token, skips the cache, and adds stega (invisible click-to-edit markers) to strings, and the layout renders `<VisualEditing />`. Stega would break values the code compares or links to, so `VALUE_FIELD` in `content.ts` lists the field names it skips. Add a field there if code compares it or uses it as a link. `generateStaticParams` can't call `draftMode()`, so it uses `getMissionSlugs()`.
+- `src/sanity/presentation.ts` maps each document type to the pages that show it (the "Used on N pages" banner in the editor) and each route to its main document. Update it when you add a page or start showing a type somewhere new.
 - Pages revalidate every 60 seconds (`export const revalidate = 60` in `src/app/(site)/layout.tsx`), so studio edits appear within about a minute without a redeploy.
 
 ## Commands

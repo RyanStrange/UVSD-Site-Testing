@@ -5,7 +5,10 @@ import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/layout/Header";
 import { SiteCTA } from "@/components/layout/SiteCTA";
 import { Footer } from "@/components/layout/Footer";
+import { DraftModeBanner } from "@/components/layout/DraftModeBanner";
 import { getNavigation, getSiteSettings } from "@/sanity/lib/content";
+import { draftMode } from "next/headers";
+import { VisualEditing } from "next-sanity/visual-editing";
 
 // Pages re-read their content from Sanity at most once a minute, so edits
 // published in the studio show up without a redeploy.
@@ -42,9 +45,10 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [settings, navigation] = await Promise.all([
+  const [settings, navigation, { isEnabled: isDraft }] = await Promise.all([
     getSiteSettings(),
     getNavigation(),
+    draftMode(),
   ]);
 
   return (
@@ -65,6 +69,12 @@ export default async function RootLayout({
             <SiteCTA cta={settings.cta} />
             <Footer settings={settings} />
           </ThemeProvider>
+          {isDraft && (
+            <>
+              <VisualEditing />
+              <DraftModeBanner />
+            </>
+          )}
         </body>
       </html>
     </>

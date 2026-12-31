@@ -5,6 +5,8 @@
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
+import { presentationTool } from "sanity/presentation";
+import { resolve } from "./presentation";
 import { apiVersion, dataset, projectId } from "./env";
 import { schemaTypes } from "./schemaTypes";
 import { singletonTypes } from "./schemaTypes/pages";
@@ -18,7 +20,22 @@ export default defineConfig({
   projectId,
   dataset,
 
-  plugins: [structureTool({ structure }), visionTool({ defaultApiVersion: apiVersion })],
+  plugins: [
+    structureTool({ structure }),
+    // Live preview of the site beside the editor, with click-to-edit, and a
+    // "Used on" banner on each document linking to the pages that show it.
+    presentationTool({
+      title: "Preview",
+      resolve,
+      previewUrl: {
+        previewMode: {
+          enable: "/api/draft-mode/enable",
+          disable: "/api/draft-mode/disable",
+        },
+      },
+    }),
+    visionTool({ defaultApiVersion: apiVersion }),
+  ],
 
   schema: {
     types: schemaTypes,
