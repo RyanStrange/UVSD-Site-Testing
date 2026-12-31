@@ -126,7 +126,10 @@ export const homePageType = defineType({
             defineField({ name: "eyebrow", title: "Label", type: "string" }),
             defineField({ name: "title", title: "Title", type: "string" }),
             defineField({ name: "description", title: "Text", type: "text", rows: 3 }),
-            imageField("image", "Image"),
+            imageField("image", "Image", {
+              description:
+                "Optional. Without one, the photo from the linked mission is used, or a UVSD logo panel.",
+            }),
             hrefField(),
             defineField({ name: "buttonText", title: "Link text", type: "string" }),
             defineField({
@@ -166,7 +169,7 @@ export const homePageType = defineType({
     }),
     { ...intro("sponsorsIntro", "Sponsors section"), group: "sponsors" },
     { ...intro("joinIntro", "Join section"), group: "join" },
-    { ...imageField("joinImage", "Join section background photo", { description: "A team photo works best. Shown dimmed behind the text." }), group: "join" },
+    { ...imageField("joinImage", "Join section background photo", { description: "Optional. A team photo works best, shown dimmed behind the text. Without one, the background is plain." }), group: "join" },
   ],
   preview: { prepare: () => ({ title: "Home page" }) },
 });

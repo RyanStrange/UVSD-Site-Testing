@@ -32,7 +32,6 @@ export default function ProjectGrid({ intro, projects }: Props) {
               <CardImage
                 src={project.image}
                 alt={project.imageAlt}
-                placeholderLabel={`Project ${project.number}`}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                 className="transition duration-500 group-hover:brightness-125"
               />

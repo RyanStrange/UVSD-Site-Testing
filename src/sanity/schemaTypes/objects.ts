@@ -35,7 +35,10 @@ export const titledTextType = defineType({
     defineField({ name: "description", title: "Text", type: "text", rows: 3 }),
     // Only the home page's cards (ground stations, more projects) show a photo.
     {
-      ...imageField("image", "Image"),
+      ...imageField("image", "Image", {
+        description:
+          "Optional. Project cards borrow the matching past project's photo; without any, a UVSD logo card shows.",
+      }),
       hidden: ({ document }: { document?: { _type?: string } }) => document?._type !== "homePage",
     },
   ],

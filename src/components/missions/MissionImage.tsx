@@ -1,12 +1,16 @@
+import { BrandFallback } from "@/components/BrandFallback";
+
 interface MissionImageProps {
   src?: string;
   alt: string;
   className?: string;
 }
 
+// A mission or past project photo, or the branded stand-in when there isn't one.
 export function MissionImage({ src, alt, className = "" }: MissionImageProps) {
   if (src) {
     return (
+      // eslint-disable-next-line @next/next/no-img-element -- see CLAUDE.md (MissionImage uses a plain <img>)
       <img
         src={src}
         alt={alt}
@@ -15,13 +19,5 @@ export function MissionImage({ src, alt, className = "" }: MissionImageProps) {
     );
   }
 
-  return (
-    <div
-      role="img"
-      aria-label={alt}
-      className={`flex h-full min-h-48 w-full items-center justify-center bg-gradient-to-br from-slate-800 via-slate-700 to-slate-950 text-sm uppercase tracking-[0.2em] text-white/50 ${className}`}
-    >
-      Image placeholder
-    </div>
-  );
+  return <BrandFallback className={`min-h-48 ${className}`} />;
 }

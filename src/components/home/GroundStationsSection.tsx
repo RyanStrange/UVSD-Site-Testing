@@ -33,7 +33,6 @@ export default function GroundStationsSection({ intro, projects }: Props) {
               <CardImage
                 src={project.image}
                 alt={project.imageAlt}
-                placeholderLabel={`Ground station image 0${index + 1}`}
                 sizes="(max-width: 640px) 85vw, (max-width: 1024px) 48vw, 32vw"
               />
 

@@ -51,6 +51,7 @@ export const missionType = defineType({
     defineField({
       name: 'heroImage',
       title: 'Hero Image',
+      description: 'Optional. Also used on the mission\'s card. Without one, the page header is plain navy.',
       type: 'image',
       options: {hotspot: true},
     }),
@@ -78,6 +79,7 @@ export const missionType = defineType({
         defineField({
           name: 'image',
           title: 'Overview Image',
+          description: 'Optional. Without one, the overview text takes the full width.',
           type: 'image',
           options: {hotspot: true},
           fields: [
@@ -143,6 +145,7 @@ export const missionType = defineType({
     defineField({
       name: 'gallery',
       title: 'Photo Gallery',
+      description: 'Optional. Only uploaded photos are shown; with none, the gallery is hidden. Empty slots can be removed.',
       type: 'array',
       of: [
         defineArrayMember({

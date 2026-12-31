@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import ImagePlaceholder from "./ImagePlaceholder";
+import { BrandFallback } from "@/components/BrandFallback";
 
 import type { FeaturedProject } from "@/types/content";
 
@@ -30,10 +30,9 @@ export default function FeatureSection({
       <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
     </div>
   ) : (
-    <ImagePlaceholder
-      label={`${title} photography`}
-      className="min-h-[350px] sm:min-h-[480px]"
-    />
+    <div className="relative min-h-[350px] sm:min-h-[480px]">
+      <BrandFallback className="absolute inset-0" />
+    </div>
   );
 
   const contentElement = (

@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import ImagePlaceholder from "./ImagePlaceholder";
 import type { SectionIntro } from "@/types/content";
 
 interface Props {
@@ -13,13 +12,9 @@ interface Props {
 export default function JoinSection({ intro, image, imageAlt = "" }: Props) {
   return (
     <section className="relative overflow-hidden bg-slate-900">
-      {image ? (
+      {/* Without a photo the section keeps its plain dark background. */}
+      {image && (
         <Image src={image} alt={imageAlt} fill sizes="100vw" className="object-cover opacity-40" />
-      ) : (
-        <ImagePlaceholder
-          label="UVSD team photography"
-          className="absolute inset-0 h-full opacity-40"
-        />
       )}
 
       <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/90 to-slate-950/50" />

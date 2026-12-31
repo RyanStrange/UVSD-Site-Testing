@@ -32,7 +32,9 @@ export const pastProjectType = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({ name: "description", title: "Description", type: "text", rows: 3 }),
-    imageField("image", "Image"),
+    imageField("image", "Image", {
+      description: "Optional. Also used on the matching home page project card. Without one, a UVSD logo card shows.",
+    }),
     defineField({
       name: "status",
       title: "Status label",

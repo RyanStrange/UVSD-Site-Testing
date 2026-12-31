@@ -142,10 +142,16 @@ export async function getNavigation(): Promise<NavItem[]> {
 
 // ---------- home ----------
 
+// Cards without their own photo borrow a related one: a featured project takes a
+// photo from the mission it links to (or shares a title with), and a "More
+// projects" card takes the matching past project's photo. Anything still without
+// a photo shows the branded stand-in.
 export async function getHomePage(): Promise<HomePageData> {
   const data = await fetchContent<
     Omit<HomePageData, "featuredProjects" | "projects"> & {
-      featuredProjects: Omit<HomePageData["featuredProjects"][number], "number">[];
+      featuredProjects: (Omit<HomePageData["featuredProjects"][number], "number"> & {
+        mission?: { image?: string; alt?: string };
+      })[];
       projects: Omit<HomePageData["projects"][number], "number">[];
     }
   >(`*[_id == "homePage"][0]{
@@ -160,6 +166,10 @@ export async function getHomePage(): Promise<HomePageData> {
       "eyebrow": coalesce(eyebrow, ""),
       "title": coalesce(title, ""),
       "description": coalesce(description, ""),
+      "mission": *[_type == "mission" && (title == ^.title || "/missions/" + slug.current == ^.href)][0]{
+        "image": coalesce(heroImage.asset->url, overview.image.asset->url, gallery[defined(asset)][0].asset->url),
+        "alt": coalesce(overview.image.alt, title)
+      },
       "image": image.asset->url,
       "imageAlt": coalesce(image.alt, ""),
       "href": coalesce(href, "/"),
@@ -169,7 +179,12 @@ export async function getHomePage(): Promise<HomePageData> {
     ${intro("groundStationsIntro")},
     "groundStations": coalesce(groundStations[]{ "title": coalesce(title, ""), "description": coalesce(description, ""), "image": image.asset->url, "imageAlt": coalesce(image.alt, "") }, []),
     ${intro("projectsIntro")},
-    "projects": coalesce(projects[]{ "title": coalesce(title, ""), "description": coalesce(description, ""), "image": image.asset->url, "imageAlt": coalesce(image.alt, "") }, []),
+    "projects": coalesce(projects[]{
+      "title": coalesce(title, ""),
+      "description": coalesce(description, ""),
+      "image": coalesce(image.asset->url, *[_type == "pastProject" && title == ^.title][0].image.asset->url),
+      "imageAlt": coalesce(image.alt, *[_type == "pastProject" && title == ^.title][0].image.alt, "")
+    }, []),
     ${intro("sponsorsIntro")},
     "sponsors": *[_type == "sponsor" && showOnHomepage != false] | order(order asc)[0...8]{
       "name": coalesce(name, ""), "logo": logo.asset->url, websiteUrl
@@ -181,7 +196,13 @@ export async function getHomePage(): Promise<HomePageData> {
 
   return {
     ...data,
-    featuredProjects: numbered(data.featuredProjects),
+    featuredProjects: numbered(
+      data.featuredProjects.map(({ mission, ...project }) =>
+        project.image || !mission?.image
+          ? project
+          : { ...project, image: mission.image, imageAlt: mission.alt ?? project.title },
+      ),
+    ),
     projects: numbered(data.projects),
   };
 }

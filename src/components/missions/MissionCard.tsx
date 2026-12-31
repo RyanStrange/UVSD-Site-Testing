@@ -7,21 +7,27 @@ type MissionCardProps = {
   href?: string;
 };
 
+// A mission card uses the first photo the mission has: hero, overview, then the
+// first gallery photo. Past projects use their own photo. Without one, the
+// branded stand-in shows.
+function cardImage(item: Mission | PastProject): { src?: string; alt: string } {
+  if (!("overview" in item)) return { src: item.image?.src, alt: item.image?.alt || item.title };
+
+  const fallbackAlt = `${item.title} mission`;
+  if (item.heroImage) return { src: item.heroImage, alt: item.overview.image?.alt || fallbackAlt };
+  if (item.overview.image?.src) return { src: item.overview.image.src, alt: item.overview.image.alt || fallbackAlt };
+  const photo = item.gallery.find((image) => image.src);
+  return { src: photo?.src, alt: photo?.alt || fallbackAlt };
+}
+
 export function MissionCard({ item, href }: MissionCardProps) {
+  const image = cardImage(item);
   const content = (
     <>
       <div className="aspect-[16/10] overflow-hidden">
         <MissionImage
-          src={
-            "overview" in item
-              ? (item.heroImage ?? item.overview.image?.src)
-              : item.image?.src
-          }
-          alt={
-            "overview" in item
-              ? (item.overview.image?.alt ?? `${item.title} mission`)
-              : (item.image?.alt ?? item.title)
-          }
+          src={image.src}
+          alt={image.alt}
           className="transition duration-500 group-hover:scale-105"
         />
       </div>

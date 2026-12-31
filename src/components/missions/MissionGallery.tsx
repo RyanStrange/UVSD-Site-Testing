@@ -8,9 +8,11 @@ interface MissionGalleryProps {
   images: MissionGalleryImage[];
 }
 
-export function MissionGallery({ images }: MissionGalleryProps) {
+export function MissionGallery({ images: allImages }: MissionGalleryProps) {
   const trackRef = useRef<HTMLDivElement>(null);
 
+  // Only photos that have been uploaded; with none, the gallery isn't shown.
+  const images = allImages.filter((image) => image.src);
   if (!images.length) return null;
 
   const scroll = (direction: -1 | 1) => {
